@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dike Kingsley — Backend Software Engineer</title>
+<meta name="description" content="Dike Kingsley is a backend software engineer in Lagos (UTC+1) building payment systems, real-time features and secure web platforms in Python, Django, FastAPI and PostgreSQL. Open to remote roles and relocation.">
+<meta name="theme-color" content="#0b0a09">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dike Kingsley — Backend Software Engineer">
+<meta property="og:description" content="Payment systems, real-time features and secure platforms in Python. {{COUNT}} products live in production.">
+<meta property="og:image" content="https://pure-coder007.github.io/assets/og.jpg">
+<meta property="og:url" content="https://pure-coder007.github.io/">
+<link rel="canonical" href="https://pure-coder007.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Great+Vibes&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Dike Kingsley","jobTitle":"Backend Software Engineer","address":{"@type":"PostalAddress","addressLocality":"Lagos","addressCountry":"NG"},"sameAs":["{{GITHUB}}","{{LINKEDIN}}"]}</script>
+<style>
+:root{
+  --bg:#0b0a09; --bg-2:#100d0b; --panel:#15110e; --panel-2:#1c1713;
+  --line:rgba(245,236,219,.09); --line-2:rgba(245,236,219,.16);
+  --text:#f5ecdb; --muted:rgba(245,236,219,.66); --faint:rgba(245,236,219,.42);
+  --gold:#d8b15c; --gold-hi:#e7c578; --gold-ink:#1d1306; --gold-line:rgba(216,177,92,.36);
+  --ok:#9ccf86;
+  --serif:"Instrument Serif", Georgia, serif;
+  --sans:"Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --script:"Great Vibes", cursive;
+  --wrap:1200px; --r:14px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-feature-settings:"ss01","cv11"}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul,ol{list-style:none;margin:0;padding:0}
+h1,h2,h3,p{margin:0}
+::selection{background:var(--gold);color:var(--gold-ink)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{width:min(var(--wrap),100% - 48px);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:12px;background:var(--gold);color:var(--gold-ink);padding:10px 16px;border-radius:8px;z-index:100;font-weight:600}
+.skip:focus{left:12px}
+
+/* ---------- Type ---------- */
+.eyebrow{display:flex;align-items:center;gap:12px;font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.eyebrow .num{color:var(--faint);letter-spacing:.06em}
+.section-head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:32px;margin-bottom:64px}
+.section-head .eyebrow::before{content:"";width:28px;height:1px;background:var(--gold-line)}
+.h2{font:400 clamp(2.5rem,4.6vw,4.1rem)/1.02 var(--serif);letter-spacing:-.015em;margin-top:18px;max-width:19ch}
+.h2 em,.hero__title em,.contact__title em{font-style:italic;color:var(--gold)}
+.section-head p.aside{max-width:36ch;color:var(--muted);font-size:15.5px}
+
+/* ---------- Buttons ---------- */
+.btn{--h:50px;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:var(--h);padding:0 24px;border-radius:10px;font:600 15px/1 var(--sans);letter-spacing:.005em;border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:background .2s,border-color .2s,color .2s,transform .2s var(--ease)}
+.btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn svg.fill{fill:currentColor;stroke:none}
+.btn:active{transform:translateY(1px)}
+.btn--gold{background:var(--gold);color:var(--gold-ink)}
+.btn--gold:hover{background:var(--gold-hi)}
+.btn--ghost{border-color:var(--line-2);color:var(--text)}
+.btn--ghost:hover{border-color:var(--gold-line);color:var(--gold)}
+.btn--sm{--h:42px;padding:0 18px;font-size:14px}
+.btn--icon{width:var(--h);padding:0}
+
+/* ---------- Nav ---------- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(11,10,9,.82);backdrop-filter:saturate(140%) blur(14px);-webkit-backdrop-filter:saturate(140%) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.is-stuck{border-bottom-color:var(--line)}
+.nav__in{display:flex;align-items:center;gap:32px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:600;letter-spacing:-.01em}
+.brand__mark{width:36px;height:36px;border:1px solid var(--gold-line);border-radius:9px;display:grid;place-items:center;font:400 19px/1 var(--serif);color:var(--gold)}
+.brand small{display:block;font:400 12px/1.2 var(--mono);color:var(--faint);letter-spacing:.02em}
+.nav__links{display:flex;gap:4px;margin-left:auto}
+.nav__links a{padding:8px 14px;border-radius:8px;font-size:14.5px;color:var(--muted);transition:color .2s,background .2s}
+.nav__links a:hover,.nav__links a.is-active{color:var(--text);background:rgba(245,236,219,.05)}
+.nav__menu{display:none;margin-left:auto;background:none;border:1px solid var(--line-2);color:var(--text);width:44px;height:44px;border-radius:10px;cursor:pointer}
+.nav__menu span{display:block;width:18px;height:1.5px;background:currentColor;margin:4px auto;transition:transform .25s}
+
+/* ---------- Hero ---------- */
+.hero{padding:104px 0 88px;border-bottom:1px solid var(--line)}
+.hero__grid{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,.88fr);gap:72px;align-items:end}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 12px;border:1px solid var(--line-2);border-radius:999px;font-size:13.5px;color:var(--muted)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(156,207,134,.14)}
+.hero__title{font:400 clamp(3.1rem,6.6vw,6.1rem)/.97 var(--serif);letter-spacing:-.022em;margin:30px 0 30px}
+.hero__lead{font-size:clamp(17px,1.45vw,19px);line-height:1.65;color:var(--muted);max-width:56ch}
+.hero__lead strong{color:var(--text);font-weight:500}
+.hero__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+
+.idcard{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.idcard__top{display:flex;align-items:center;gap:16px;padding:24px 24px 22px;border-bottom:1px solid var(--line)}
+.avatar{width:56px;height:56px;border-radius:50%;border:1px solid var(--gold-line);display:grid;place-items:center;font:400 24px/1 var(--serif);color:var(--gold);background:var(--bg-2);flex:none}
+.idcard__name{font-weight:600;font-size:17px;letter-spacing:-.01em}
+.idcard__role{font-size:13.5px;color:var(--muted)}
+.idcard dl{margin:0;padding:6px 24px}
+.idcard dl div{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:13px 0;border-bottom:1px dashed var(--line)}
+.idcard dl div:last-child{border:0}
+.idcard dt{font:400 11.5px/1.9 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--faint)}
+.idcard dd{margin:0;font-size:14.5px}
+.idcard dd .ok{color:var(--ok)}
+.idcard__foot{display:grid;grid-template-columns:1fr auto auto;gap:8px;padding:18px 24px 24px}
+
+/* ---------- Stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.stat{padding:40px 28px;border-right:1px solid var(--line)}
+.stat:first-child{padding-left:0}.stat:last-child{border-right:0}
+.stat strong{display:block;font:400 clamp(2.6rem,4vw,3.5rem)/1 var(--serif);letter-spacing:-.02em}
+.stat strong sup{font-size:.5em;color:var(--gold);vertical-align:.7em;margin-left:2px}
+.stat span{display:block;margin-top:10px;font-size:14px;color:var(--muted);max-width:22ch}
+
+/* ---------- Sections ---------- */
+section.block{padding:128px 0;border-bottom:1px solid var(--line)}
+
+/* ---------- Browser frame ---------- */
+.frame{position:relative;background:var(--panel);border:1px solid var(--line-2);border-radius:var(--r);overflow:hidden;transition:transform .45s var(--ease),border-color .3s}
+.frame__bar{display:flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-bottom:1px solid var(--line);background:var(--panel-2)}
+.frame__bar i{width:9px;height:9px;border-radius:50%;background:rgba(245,236,219,.16)}
+.frame__url{margin:0 auto;transform:translateX(-14px);font:400 12px/1 var(--mono);color:var(--faint);background:rgba(245,236,219,.05);padding:6px 14px;border-radius:6px;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.frame__media{position:relative;aspect-ratio:16/10;background:#0f0c0a;overflow:hidden}
+.frame__media img,.frame__media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.frame__media video{opacity:0;transition:opacity .5s}
+.frame.is-playing video{opacity:1}
+.frame__hint{position:absolute;right:14px;bottom:14px;display:inline-flex;align-items:center;gap:7px;padding:7px 12px 7px 10px;border-radius:999px;background:rgba(11,10,9,.84);border:1px solid var(--line-2);font:500 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text);transition:opacity .3s}
+.frame__hint svg{width:12px;height:12px;fill:var(--gold)}
+.frame.is-playing .frame__hint{opacity:0}
+.frame__private{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;background:var(--bg-2);color:var(--muted)}
+.frame__private svg{width:34px;height:34px;fill:none;stroke:var(--gold);stroke-width:1.4}
+.frame__private span{font:400 26px/1.1 var(--serif);color:var(--text)}
+.frame__private small{font-size:13px;color:var(--faint)}
+a:hover > .frame,.card:hover .frame{border-color:var(--gold-line);transform:translateY(-4px)}
+
+/* ---------- Featured ---------- */
+.features{display:grid;gap:128px}
+.feature{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:72px;align-items:start}
+.feature__media{position:sticky;top:112px}
+.feature--flip .feature__media{order:2}
+.feature__title{font:400 clamp(2.4rem,3.6vw,3.3rem)/1 var(--serif);letter-spacing:-.015em;margin:18px 0 18px}
+.feature__lead{color:var(--muted);font-size:17px;max-width:48ch}
+.ticks{margin:26px 0 28px;display:grid;gap:12px}
+.ticks li{position:relative;padding-left:26px;font-size:15px;line-height:1.6;color:rgba(245,236,219,.84)}
+.ticks li::before{content:"";position:absolute;left:2px;top:.55em;width:10px;height:6px;border-left:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);transform:rotate(-45deg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:400 12.5px/1 var(--mono);color:var(--muted);border:1px solid var(--line-2);padding:7px 10px;border-radius:7px}
+.chips--sm .chip{font-size:12px;padding:6px 9px}
+.feature__foot{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:32px;padding-top:28px;border-top:1px solid var(--line)}
+.feature__stat{text-align:right;font-size:13px;color:var(--faint)}
+.feature__stat strong{display:block;font:400 30px/1 var(--serif);color:var(--text);margin-bottom:4px}
+
+/* ---------- Project grid ---------- */
+.more-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin:144px 0 40px;padding-top:40px;border-top:1px solid var(--line)}
+.more-head h3{font:400 clamp(1.9rem,3vw,2.6rem)/1.05 var(--serif);letter-spacing:-.01em}
+.more-head p{color:var(--muted);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 28px}
+.card{display:flex;flex-direction:column}
+.card__body{display:flex;flex-direction:column;flex:1;padding-top:24px}
+.card__title{font:600 21px/1.25 var(--sans);letter-spacing:-.015em;margin:14px 0 10px}
+.card__lead{color:var(--muted);font-size:15px;line-height:1.62;margin-bottom:20px}
+.card__foot{margin-top:auto;padding-top:22px}
+.status{display:inline-flex;align-items:center;gap:8px;font:400 12.5px/1 var(--mono);color:var(--faint)}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
+
+/* ---------- Experience ---------- */
+.jobs{border-top:1px solid var(--line)}
+.job{display:grid;grid-template-columns:220px 1fr;gap:40px;padding:36px 0;border-bottom:1px solid var(--line)}
+.job__when{font:400 13px/1.9 var(--mono);color:var(--gold);letter-spacing:.04em}
+.job__role{font:600 21px/1.3 var(--sans);letter-spacing:-.015em}
+.job__role span{font-weight:400;color:var(--muted)}
+.job__where{font-size:13.5px;color:var(--faint);margin-top:4px}
+.job__desc{color:var(--muted);margin-top:14px;max-width:70ch;font-size:15.5px}
+
+/* ---------- Skills ---------- */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.skill{background:var(--bg);padding:32px}
+.skill h3{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
+.principles{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:96px}
+.principle{border-top:1px solid var(--gold-line);padding-top:26px}
+.principle__n{font:400 12.5px/1 var(--mono);color:var(--faint)}
+.principle h3{font:400 26px/1.1 var(--serif);margin:16px 0 12px;letter-spacing:-.005em}
+.principle p{color:var(--muted);font-size:14.5px}
+
+/* ---------- Credentials ---------- */
+.creds{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.cred{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:36px}
+.cred h3{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.cred li{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line)}
+.cred li:last-child{border:0;padding-bottom:0}
+.cred strong{display:block;font-weight:600;font-size:16.5px;letter-spacing:-.01em}
+.cred span{font-size:14px;color:var(--muted)}
+.cred time{font:400 13px/1 var(--mono);color:var(--faint)}
+
+/* ---------- Contact ---------- */
+.contact{padding:136px 0}
+.contact__box{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:64px;align-items:end;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:72px}
+.contact__title{font:400 clamp(2.7rem,5vw,4.6rem)/1 var(--serif);letter-spacing:-.02em;margin-top:20px}
+.contact__lead{color:var(--muted);margin-top:22px;max-width:46ch;font-size:16.5px}
+.contact__mail{display:inline-block;font:400 clamp(1.4rem,2.3vw,2rem)/1.2 var(--serif);border-bottom:1px solid var(--gold-line);padding-bottom:6px;transition:color .2s,border-color .2s;word-break:break-all}
+.contact__mail:hover{color:var(--gold);border-color:var(--gold)}
+.contact__side p.label{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:14px}
+.contact__btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+
+/* ---------- Footer ---------- */
+.foot{padding:56px 0 48px;border-top:1px solid var(--line)}
+.foot__in{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.foot .sign{font:400 46px/1 var(--script);color:var(--gold);margin-bottom:10px}
+.foot p{font-size:13.5px;color:var(--faint)}
+.foot nav{display:flex;gap:22px;font-size:14px;color:var(--muted)}
+.foot nav a:hover{color:var(--gold)}
+
+/* ---------- Motion ---------- */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.is-in{opacity:1;transform:none}
+.hero .reveal{transition-duration:1s}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.frame{transition:none}}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1080px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .principles{grid-template-columns:repeat(2,1fr);gap:40px 28px}
+  .hero__grid{grid-template-columns:1fr;gap:56px}
+  .idcard{max-width:560px}
+  .feature,.feature--flip{grid-template-columns:1fr;gap:40px}
+  .feature--flip .feature__media{order:0}
+  .feature__media{position:static}
+  .contact__box{grid-template-columns:1fr;padding:56px}
+}
+@media (max-width:820px){
+  .nav__links{position:fixed;inset:72px 0 auto;flex-direction:column;gap:0;padding:12px 24px 24px;background:var(--bg);border-bottom:1px solid var(--line);transform:translateY(-8px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+  .nav__links a{padding:16px 4px;font-size:17px;border-bottom:1px solid var(--line);border-radius:0}
+  .nav.is-open .nav__links{opacity:1;transform:none;pointer-events:auto}
+  .nav__menu{display:block}
+  .nav__cta{display:none}
+  .nav.is-open .nav__menu span:first-child{transform:translateY(2.75px) rotate(45deg)}
+  .nav.is-open .nav__menu span:last-child{transform:translateY(-2.75px) rotate(-45deg)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat{padding:32px 20px 32px 0;border-right:0}
+  .stat:nth-child(odd){border-right:1px solid var(--line)}
+  .stat:nth-child(even){padding-left:20px}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .section-head{grid-template-columns:1fr;margin-bottom:48px}
+  section.block{padding:96px 0}
+  .skills{grid-template-columns:1fr 1fr}
+  .creds{grid-template-columns:1fr}
+  .job{grid-template-columns:1fr;gap:10px}
+  .more-head{flex-direction:column;margin-top:104px}
+}
+@media (max-width:600px){
+  .wrap{width:calc(100% - 40px)}
+  .hero{padding:64px 0 64px}
+  .grid,.skills,.principles{grid-template-columns:1fr}
+  .features{gap:96px}
+  .feature__foot{flex-direction:column;align-items:flex-start}
+  .feature__stat{text-align:left}
+  .contact__box{padding:36px 24px;border-radius:18px}
+  .idcard dl div{grid-template-columns:92px 1fr}
+  .idcard__foot{grid-template-columns:1fr auto auto}
+  .hero__cta .btn{flex:1}
+  .foot .sign{font-size:40px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="#top" aria-label="Dike Kingsley, home">
+      <span class="brand__mark">DK</span>
+      <span>Dike Kingsley<small>Backend Engineer</small></span>
+    </a>
+    <nav class="nav__links" id="navlinks" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#credentials">Credentials</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn--gold btn--sm nav__cta" href="{{CV}}" download>{{I_DL}}Download CV</a>
+    <button class="nav__menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero__grid">
+      <div>
+        <p class="pill reveal"><i></i>Open to remote roles &amp; relocation</p>
+        <h1 class="hero__title reveal d1">I build backends that move <em>real money</em> for real people.</h1>
+        <p class="hero__lead reveal d2">I'm a backend software engineer in Lagos with <strong>4+ years</strong> of shipping production systems in <strong>Python, Django, FastAPI and PostgreSQL</strong>: payment flows that can't double-charge, real-time chat, and secure platforms that people use every day.</p>
+        <div class="hero__cta reveal d3">
+          <a class="btn btn--gold" href="#work">See my work<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10m0 0-4-4m4 4 4-4"/></svg></a>
+          <a class="btn btn--ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+
+      <aside class="idcard reveal d4" aria-label="Profile summary">
+        <div class="idcard__top">
+          <div class="avatar" aria-hidden="true">DK</div>
+          <div><p class="idcard__name">Dike Kingsley</p><p class="idcard__role">Backend Software Engineer</p></div>
+        </div>
+        <dl>
+          <div><dt>Based in</dt><dd>Lagos, Nigeria · UTC+1</dd></div>
+          <div><dt>Now</dt><dd>Backend Engineer, Superbo Media</dd></div>
+          <div><dt>Core</dt><dd>Python · Django · FastAPI · PostgreSQL</dd></div>
+          <div><dt>Hours</dt><dd>Full overlap with UK &amp; Europe</dd></div>
+          <div><dt>Status</dt><dd><span class="ok">●</span> Available · remote or relocation</dd></div>
+        </dl>
+        <div class="idcard__foot">
+          <a class="btn btn--ghost btn--sm" href="mailto:{{EMAIL}}">{{I_MAIL}}Email me</a>
+          <a class="btn btn--ghost btn--sm btn--icon" href="{{GITHUB}}" target="_blank" rel="noopener" aria-label="GitHub">{{I_GH}}</a>
+          <a class="btn btn--ghost btn--sm btn--icon" href="{{LINKEDIN}}" target="_blank" rel="noopener" aria-label="LinkedIn">{{I_IN}}</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <div class="wrap stats" aria-label="At a glance">
+    <div class="stat reveal"><strong>4<sup>+</sup></strong><span>years building production backends</span></div>
+    <div class="stat reveal d1"><strong>{{COUNT}}</strong><span>products shipped to real users</span></div>
+    <div class="stat reveal d2"><strong>194</strong><span>automated tests on a single codebase</span></div>
+    <div class="stat reveal d3"><strong>3</strong><span>payment gateways: Stripe, Paystack, Flutterwave</span></div>
+  </div>
+
+  <section class="block" id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="eyebrow reveal">Selected work</p><h2 class="h2 reveal d1">Products I've built and <em>still run</em> in production.</h2></div>
+        <p class="aside reveal d2">Hover over a project (or scroll past it on a phone) to watch a preview. Every live link opens the real product, not a mock-up.</p>
+      </div>
+      <div class="features">{{FEATURED}}
+      </div>
+
+      <div class="more-head">
+        <h3 class="reveal">More shipped projects</h3>
+        <p class="reveal d1">Platforms, portals and company sites, from EdTech to AI.</p>
+      </div>
+      <div class="grid">{{PROJECTS}}
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="experience">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="eyebrow reveal">Experience</p><h2 class="h2 reveal d1">Four companies, one focus: <em>reliable</em> backends.</h2></div>
+        <a class="btn btn--ghost reveal d2" href="{{CV}}" download>{{I_DL}}Full CV (PDF)</a>
+      </div>
+      <ol class="jobs">{{EXPERIENCE}}
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="skills">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="eyebrow reveal">Skills</p><h2 class="h2 reveal d1">The tools I ship with <em>every week.</em></h2></div>
+        <p class="aside reveal d2">Strongest in Python and PostgreSQL, with the infrastructure to take a product from first commit to a hardened server.</p>
+      </div>
+      <div class="skills">{{SKILLS}}
+      </div>
+      <ol class="principles">{{PRINCIPLES}}
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="credentials">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="eyebrow reveal">Credentials</p><h2 class="h2 reveal d1">Education &amp; <em>certifications.</em></h2></div>
+      </div>
+      <div class="creds">
+        <div class="cred reveal">
+          <h3>Education</h3>
+          <ul>
+            <li><div><strong>Diploma in Software Development</strong><span>Grapple Space Academy, Lagos</span></div><time>2019 – 2021</time></li>
+            <li><div><strong>Diploma in Software Engineering</strong><span>Saki Polytechnic</span></div><time>2011 – 2018</time></li>
+          </ul>
+        </div>
+        <div class="cred reveal d1">
+          <h3>Certifications</h3>
+          <ul>
+            <li><div><strong>Cybersecurity Essentials</strong><span>IBM · Coursera</span></div><time>2024</time></li>
+            <li><div><strong>Introduction to Cybersecurity Tools &amp; Cyberattacks</strong><span>IBM · Coursera</span></div><time></time></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact__box reveal">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2 class="contact__title">Need a backend you can <em>depend on?</em></h2>
+          <p class="contact__lead">I'm open to remote backend and full-stack roles, and to relocating with visa sponsorship. I usually reply within a day.</p>
+        </div>
+        <div class="contact__side">
+          <p class="label">Email</p>
+          <a class="contact__mail" href="mailto:{{EMAIL}}">{{EMAIL}}</a>
+          <div class="contact__btns">
+            <a class="btn btn--gold" href="mailto:{{EMAIL}}">{{I_MAIL}}Send an email</a>
+            <a class="btn btn--ghost" href="{{CV}}" download>{{I_DL}}CV</a>
+            <a class="btn btn--ghost btn--icon" href="{{LINKEDIN}}" target="_blank" rel="noopener" aria-label="LinkedIn">{{I_IN}}</a>
+            <a class="btn btn--ghost btn--icon" href="{{GITHUB}}" target="_blank" rel="noopener" aria-label="GitHub">{{I_GH}}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div>
+      <p class="sign">Dike Kingsley</p>
+      <p>© <span id="yr">2026</span> Dike Kingsley. Designed, built and deployed by me.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="{{GITHUB}}" target="_blank" rel="noopener">GitHub</a>
+      <a href="{{LINKEDIN}}" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="#top">Back to top ↑</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  $('#yr').textContent = new Date().getFullYear();
+
+  // Sticky nav border + mobile menu
+  const nav = $('#nav'), menu = $('#menu');
+  const onScroll = () => nav.classList.toggle('is-stuck', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  menu.addEventListener('click', () => {
+    const open = nav.classList.toggle('is-open');
+    menu.setAttribute('aria-expanded', open); menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  $$('#navlinks a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('is-open'); menu.setAttribute('aria-expanded', false); }));
+})();
+</script>
+<script>
+// Separate block so a failure above can never hide content.
+(() => {
+  const $$ = (s) => [...document.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Reveal on scroll
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    $$('.reveal').forEach(el => io.observe(el));
+  } else $$('.reveal').forEach(el => el.classList.add('is-in'));
+
+  // Video previews: hover on desktop, in-view on touch screens
+  const play = f => { const v = f.querySelector('video'); if (!v) return; if (!v.src) v.src = v.dataset.src; v.play().then(() => f.classList.add('is-playing')).catch(() => {}); };
+  const stop = f => { const v = f.querySelector('video'); if (!v) return; v.pause(); f.classList.remove('is-playing'); };
+  const frames = $$('.frame').filter(f => f.querySelector('video'));
+  if (reduce) return;
+  if (matchMedia('(hover: hover)').matches) {
+    frames.forEach(f => { const host = f.closest('.feature, .card') || f; host.addEventListener('pointerenter', () => play(f)); host.addEventListener('pointerleave', () => stop(f)); });
+  } else if ('IntersectionObserver' in window) {
+    const vo = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? play(e.target) : stop(e.target)), { threshold: .7 });
+    frames.forEach(f => vo.observe(f));
+  }
+
+  // Active nav link
+  const links = new Map($$('#navlinks a').map(a => [a.getAttribute('href').slice(1), a]));
+  const so = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { links.forEach(l => l.classList.remove('is-active')); links.get(e.target.id)?.classList.add('is-active'); }
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  $$('section[id]').forEach(s => links.has(s.id) && so.observe(s));
+})();
+</script>
+</body>
+</html>
