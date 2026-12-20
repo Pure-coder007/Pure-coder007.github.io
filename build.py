@@ -28,6 +28,17 @@ FEATURED = [
          ],
          stack=["Python", "Flask", "PostgreSQL", "Stripe", "Bunny CDN", "pytest", "Docker", "PWA"],
          stat=("194", "automated tests")),
+    dict(slug="superbo", name="Superbo", url="https://superbo.com.ng", live=True,
+         kind="E-commerce platform · Superbo Media",
+         lead="A full online store for power banks and gadgets: retail checkout, business buyers with quotes and invoices, pickup centres and a staff back office.",
+         points=[
+             "FastAPI backend with async SQLAlchemy, PostgreSQL and Redis, serving a Next.js storefront",
+             "Paystack and Flutterwave payments verified on the server, plus Pay on Delivery in Lagos and Abuja",
+             "140+ admin endpoints behind staff roles and two-step sign-in: orders, stock, serial numbers, SKUs and barcodes",
+             "Business quotes, branded PDF invoices and order emails; runs on its own hardened server with Docker, Nginx and HTTPS",
+         ],
+         stack=["FastAPI", "Next.js", "PostgreSQL", "Redis", "Paystack", "Docker", "Nginx"],
+         stat=("140+", "secured admin endpoints")),
     dict(slug="locatediscount", name="Locatediscount", url="https://locatediscount.ng", live=True,
          kind="Local deals marketplace",
          lead="Customers claim one-time discount codes from local businesses. Businesses pay a small fee only when a code is redeemed in store.",
@@ -48,7 +59,7 @@ FEATURED = [
              "Paid plans through Flutterwave with server-side payment verification",
              "Reporting, blocking and a moderation dashboard; members migrated from v1 with their existing passwords",
          ],
-         stack=["Django", "DRF", "Channels", "Redis", "PostgreSQL", "Next.js", "Flutterwave"],
+         stack=["Django", "Next.js", "Channels", "Redis", "PostgreSQL", "TypeScript", "Flutterwave"],
          stat=("3", "real-time channels: chat, voice, video")),
 ]
 
@@ -60,11 +71,11 @@ PROJECTS = [
     dict(slug="sabi", name="Sabi — AI for Business", url="https://naijahub.tech", live=True,
          kind="AI business adviser · Superbo Media",
          lead="An AI adviser for Nigerian small businesses: answers on pricing, customers and cash flow in naira. I run its backend and production servers.",
-         stack=["Django", "Celery", "Redis", "PostgreSQL", "Next.js", "Linux"]),
+         stack=["Django", "Next.js", "Celery", "Redis", "PostgreSQL", "Linux"]),
     dict(slug="originals", name="NaijaHub Originals", url="https://naijahub.info", live=True,
          kind="Publishing platform · Superbo Media",
          lead="Stories on tech and life, told by Nigerians. I moved it to hardened servers with zero-downtime releases, HTTPS and background workers.",
-         stack=["Django", "PostgreSQL", "Celery", "Next.js", "Nginx", "systemd"]),
+         stack=["Django", "Next.js", "PostgreSQL", "Celery", "Nginx", "systemd"]),
     dict(slug="kimbela", name="Kimbela", url="https://kimbela.com", live=True,
          kind="Real-time social marketplace",
          lead="Social networking and marketplace with live messaging, profiles and business promotion. I architected the backend and run production.",
@@ -93,7 +104,7 @@ PROJECTS = [
 
 EXPERIENCE = [
     ("2026 — Now", "Backend Engineer", "Superbo Media Limited", "Remote",
-     "Backend services in FastAPI and Django with PostgreSQL and Redis. Payment, SMS, email and delivery integrations, design documents, CI with GitHub Actions, and the company's production servers."),
+     "Backend services in FastAPI and Django with PostgreSQL and Redis for the company's products: the Superbo store, Sabi and NaijaHub Originals, all with Next.js front ends. Payment, SMS, email and delivery integrations, design documents, CI with GitHub Actions, and the production servers."),
     ("2025", "Web Developer", "PWAN Real Estate", "Lagos · Contract",
      "Web applications and company websites for real-estate operations: REST APIs, enquiry systems, performance and security work, databases and deployments."),
     ("2023 — 2025", "Backend Software Developer", "Speedpay Technologies", "Lagos",
@@ -103,11 +114,13 @@ EXPERIENCE = [
 ]
 
 SKILLS = [
-    ("Languages", ["Python", "SQL", "JavaScript", "TypeScript", "Bash"]),
+    ("Languages", ["Python", "SQL", "TypeScript", "JavaScript", "Bash"]),
     ("Backend", ["Django", "Django REST", "FastAPI", "Flask", "Channels", "Celery", "SQLAlchemy"]),
+    ("Frontend", ["Next.js", "React", "TypeScript", "Tailwind CSS", "PWA"]),
     ("Data", ["PostgreSQL", "Redis", "MySQL", "SQLite", "Neon"]),
     ("Infrastructure", ["Docker", "Nginx", "Linux", "GitHub Actions", "DigitalOcean", "AWS Lambda", "Cloudflare"]),
     ("Payments", ["Stripe", "Paystack", "Flutterwave", "Webhooks", "Wallets & ledgers"]),
+    ("Integrations", ["WebSockets", "Resend", "Cloudinary", "Bunny Storage", "Claude API", "SMS APIs"]),
     ("Security & quality", ["RBAC", "2FA", "CSP", "Rate limiting", "Audit logs", "pytest", "Locust"]),
 ]
 
@@ -120,7 +133,7 @@ PRINCIPLES = [
 
 
 def chips(items, cls="chip"):
-    return "".join(f'<li class="{cls}">{E(i)}</li>' for i in items)
+    return "".join(f'<li class="{cls}" style="--i:{n}">{E(i)}</li>' for n, i in enumerate(items))
 
 
 def domain(url):
@@ -138,7 +151,7 @@ def frame(p, size=""):
         media = ('<div class="frame__private"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>'
                  '<span>Private client build</span><small>Walkthrough available on request</small></div>')
     addr = domain(p["url"]) if p["url"] else "private.courtleaf.app"
-    return (f'<div class="frame {size}"><div class="frame__bar"><i></i><i></i><i></i>'
+    return (f'<div class="frame wipe {size}"><div class="frame__bar"><i></i><i></i><i></i>'
             f'<span class="frame__url">{E(addr)}</span></div><div class="frame__media">{media}</div></div>')
 
 
@@ -161,10 +174,10 @@ def featured_html():
           <p class="eyebrow"><span class="num">0{i}</span>{E(p["kind"])}</p>
           <h3 class="feature__title">{E(p["name"])}</h3>
           <p class="feature__lead">{E(p["lead"])}</p>
-          <ul class="ticks">{"".join(f"<li>{E(x)}</li>" for x in p["points"])}</ul>
-          <ul class="chips">{chips(p["stack"])}</ul>
+          <ul class="ticks stagger">{"".join(f'<li style="--i:{n}">{E(x)}</li>' for n, x in enumerate(p["points"]))}</ul>
+          <ul class="chips stagger">{chips(p["stack"])}</ul>
           <div class="feature__foot">{link_btn(p, "btn btn--gold btn--sm")}
-            <p class="feature__stat"><strong>{E(p["stat"][0])}</strong>{E(p["stat"][1])}</p></div>
+            <p class="feature__stat"><strong data-count="{E(p["stat"][0])}">{E(p["stat"][0])}</strong>{E(p["stat"][1])}</p></div>
         </div>
       </article>''')
     return "".join(out)
@@ -174,13 +187,13 @@ def projects_html():
     out = []
     for i, p in enumerate(PROJECTS, len(FEATURED) + 1):
         out.append(f'''
-        <article class="card reveal">
+        <article class="card reveal" style="--d:{(i % 3) * 90}ms">
           {frame(p)}
           <div class="card__body">
             <p class="eyebrow"><span class="num">{i:02d}</span>{E(p["kind"])}</p>
             <h3 class="card__title">{E(p["name"])}</h3>
             <p class="card__lead">{E(p["lead"])}</p>
-            <ul class="chips chips--sm">{chips(p["stack"])}</ul>
+            <ul class="chips chips--sm stagger">{chips(p["stack"])}</ul>
             <div class="card__foot">{link_btn(p)}</div>
           </div>
         </article>''')
@@ -189,7 +202,7 @@ def projects_html():
 
 def experience_html():
     return "".join(f'''
-        <li class="job reveal">
+        <li class="job reveal"><span class="job__dot" aria-hidden="true"></span>
           <p class="job__when">{E(w)}</p>
           <div><h3 class="job__role">{E(r)} <span>· {E(c)}</span></h3><p class="job__where">{E(l)}</p>
           <p class="job__desc">{E(d)}</p></div>
@@ -198,7 +211,7 @@ def experience_html():
 
 def skills_html():
     return "".join(f'''
-        <div class="skill reveal"><h3>{E(t)}</h3><ul class="chips chips--sm">{chips(s)}</ul></div>''' for t, s in SKILLS)
+        <div class="skill reveal stagger"><h3>{E(t)}</h3><ul class="chips chips--sm">{chips(s)}</ul></div>''' for t, s in SKILLS)
 
 
 def principles_html():
