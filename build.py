@@ -227,10 +227,33 @@ ICON = {
     "dl": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>',
 }
 
+TICKER = [
+    ("python", "Python"), ("django", "Django"), ("fastapi", "FastAPI"), ("flask", "Flask"),
+    ("nextdotjs", "Next.js"), ("react", "React"), ("typescript", "TypeScript"), ("tailwindcss", "Tailwind CSS"),
+    ("postgresql", "PostgreSQL"), ("redis", "Redis"), ("celery", "Celery"), ("sqlalchemy", "SQLAlchemy"),
+    ("socketdotio", "Socket.IO"), ("docker", "Docker"), ("nginx", "Nginx"), ("linux", "Linux"),
+    ("githubactions", "GitHub Actions"), ("digitalocean", "DigitalOcean"), ("amazonwebservices", "AWS"),
+    ("cloudflare", "Cloudflare"), ("stripe", "Stripe"),
+]
+
+
+def ticker_html():
+    import re as _re
+    items = []
+    for slug, name in TICKER:
+        svg = (ROOT / "assets" / "logos" / f"{slug}.svg").read_text()
+        d = _re.search(r'<path d="([^"]+)"', svg).group(1)
+        items.append(f'<li class="logo" title="{E(name)}"><svg viewBox="0 0 24 24" role="img" aria-label="{E(name)}"><path d="{d}"/></svg><span>{E(name)}</span></li>')
+    row = "".join(items)
+    # Two copies so the strip loops seamlessly; the second is hidden from screen readers.
+    return f'<ul class="ticker__set">{row}</ul><ul class="ticker__set" aria-hidden="true">{row}</ul>'
+
+
 P = PROFILE
 page = (ROOT / "template.html").read_text()
 for k, v in {
     "{{FEATURED}}": featured_html(),
+    "{{TICKER}}": ticker_html(),
     "{{PROJECTS}}": projects_html(),
     "{{EXPERIENCE}}": experience_html(),
     "{{SKILLS}}": skills_html(),

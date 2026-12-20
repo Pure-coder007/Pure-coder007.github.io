@@ -129,8 +129,6 @@ h1,h2,h3,p{margin:0}
 .ticker{border-block:1px solid var(--line);overflow:hidden;padding:20px 0;user-select:none}
 .ticker__track{display:flex;width:max-content;animation:marquee 40s linear infinite}
 .ticker:hover .ticker__track{animation-play-state:paused}
-.ticker__track span{display:inline-flex;align-items:center;gap:28px;padding-right:28px;font-size:clamp(15px,1.5vw,19px);font-weight:500;color:var(--faint);letter-spacing:-.01em;white-space:nowrap}
-.ticker__track span::after{content:"";width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
 @keyframes marquee{to{transform:translateX(-50%)}}
 
 /* ---------- Stats ---------- */
@@ -395,7 +393,6 @@ a:hover > .frame img,.card:hover .frame img{transform:scale(1.03)}
   .badge--a{left:-8px;bottom:36px}
   .badge--b{right:-14px;top:24px}
   .ticker{padding:14px 0}
-  .ticker__track span{font-size:14px;gap:20px;padding-right:20px}
   .stat strong{font-size:1.9rem}
   .stat > span{font-size:12px;margin-top:8px}
   .eyebrow{font-size:10.5px;letter-spacing:.16em;gap:10px}
@@ -497,8 +494,6 @@ a:hover > .frame img,.card:hover .frame img{transform:scale(1.03)}
   .badge__icon{width:26px;height:26px;border-radius:7px}
   .badge__icon svg{width:13px;height:13px}
   .ticker{padding:11px 0}
-  .ticker__track span{font-size:12.5px;gap:16px;padding-right:16px}
-  .ticker__track span::after{width:5px;height:5px}
   .stat{padding:22px 14px 22px 0}
   .stat:nth-child(even){padding-left:14px}
   .stat strong{font-size:1.6rem}
@@ -610,7 +605,6 @@ a:hover > .frame img,.card:hover .frame img{transform:scale(1.03)}
   .badge span{font-size:9px}
   .badge__icon{width:22px;height:22px}
   .badge__icon svg{width:11px;height:11px}
-  .ticker__track span{font-size:11.5px}
   .stat strong{font-size:1.4rem}
   .stat > span{font-size:10.5px}
   section.block,.contact{padding:52px 0}
@@ -659,6 +653,19 @@ a:hover > .frame img,.card:hover .frame img{transform:scale(1.03)}
 .nav.is-open .nav__menu span:first-child{transform:translate(-50%,-50%) rotate(45deg)}
 .nav.is-open .nav__menu span:last-child{transform:translate(-50%,-50%) rotate(-45deg)}
 @media (max-width:600px){.nav__menu span{width:13px}}
+
+/* ---------- Ticker: tool logos ---------- */
+.ticker{padding:30px 0 34px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ticker__track{display:flex;width:max-content;animation:marquee 45s linear infinite}
+.ticker__set{display:flex;align-items:center;gap:56px;padding-right:56px;list-style:none;margin:0}
+.logo{position:relative;display:flex;align-items:center;gap:12px;color:rgba(245,236,219,.5);transition:color .35s var(--ease-out)}
+.logo svg{width:34px;height:34px;fill:currentColor;flex:none;transition:transform .45s var(--ease-out)}
+.logo span{position:absolute;left:50%;top:calc(100% + 8px);transform:translate(-50%,4px);font-size:11px;font-weight:500;white-space:nowrap;color:var(--gold);opacity:0;transition:opacity .3s,transform .35s var(--ease-out);pointer-events:none}
+.logo:hover span{opacity:1;transform:translate(-50%,0)}
+.logo:hover{color:var(--gold)}
+.logo:hover svg{transform:translateY(-2px) scale(1.08)}
+@media (max-width:820px){.ticker__set{gap:44px;padding-right:44px}.logo svg{width:28px;height:28px}}
+@media (max-width:600px){.ticker{padding:18px 0}.ticker__set{gap:32px;padding-right:32px}.logo svg{width:22px;height:22px}.logo span{display:none}}
 </style>
 </head>
 <body>
@@ -720,11 +727,8 @@ a:hover > .frame img,.card:hover .frame img{transform:scale(1.03)}
     </div>
   </section>
 
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker__track">
-      <span>Python</span><span>Django</span><span>FastAPI</span><span>Next.js</span><span>PostgreSQL</span><span>Redis</span><span>Celery</span><span>WebSockets</span><span>Docker</span><span>Nginx</span><span>Paystack</span><span>Stripe</span><span>Flutterwave</span><span>GitHub Actions</span>
-      <span>Python</span><span>Django</span><span>FastAPI</span><span>Next.js</span><span>PostgreSQL</span><span>Redis</span><span>Celery</span><span>WebSockets</span><span>Docker</span><span>Nginx</span><span>Paystack</span><span>Stripe</span><span>Flutterwave</span><span>GitHub Actions</span>
-    </div>
+  <div class="ticker" aria-label="Tools I work with">
+    <div class="ticker__track">{{TICKER}}</div>
   </div>
 
   <div class="wrap stats" aria-label="At a glance">
