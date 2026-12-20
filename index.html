@@ -651,6 +651,14 @@ a:hover > .frame img,.card:hover .frame img{transform:scale(1.03)}
   .foot p{font-size:10.5px}
   .totop{width:40px;height:40px}
 }
+
+/* ---------- Menu icon: centred lines (hamburger + X) ---------- */
+.nav__menu{position:relative;padding:0}
+.nav__menu span{position:absolute;left:50%;top:50%;width:14px;height:1.5px;margin:0;border-radius:2px;background:currentColor;transform:translate(-50%,-50%) translateY(-3px);transition:transform .35s var(--ease-out)}
+.nav__menu span:last-child{transform:translate(-50%,-50%) translateY(3px)}
+.nav.is-open .nav__menu span:first-child{transform:translate(-50%,-50%) rotate(45deg)}
+.nav.is-open .nav__menu span:last-child{transform:translate(-50%,-50%) rotate(-45deg)}
+@media (max-width:600px){.nav__menu span{width:13px}}
 </style>
 </head>
 <body>
