@@ -227,23 +227,26 @@ ICON = {
     "dl": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>',
 }
 
+# (slug, name, brand colour). Brands whose logo is black use their white version on the dark page.
 TICKER = [
-    ("python", "Python"), ("django", "Django"), ("fastapi", "FastAPI"), ("flask", "Flask"),
-    ("nextdotjs", "Next.js"), ("react", "React"), ("typescript", "TypeScript"), ("tailwindcss", "Tailwind CSS"),
-    ("postgresql", "PostgreSQL"), ("redis", "Redis"), ("celery", "Celery"), ("sqlalchemy", "SQLAlchemy"),
-    ("socketdotio", "Socket.IO"), ("docker", "Docker"), ("nginx", "Nginx"), ("linux", "Linux"),
-    ("githubactions", "GitHub Actions"), ("digitalocean", "DigitalOcean"), ("amazonwebservices", "AWS"),
-    ("cloudflare", "Cloudflare"), ("stripe", "Stripe"),
+    ("python", "Python", "#3776AB"), ("django", "Django", "#44B78B"), ("fastapi", "FastAPI", "#009688"),
+    ("flask", "Flask", "#F5ECDB"), ("nextdotjs", "Next.js", "#F5ECDB"), ("react", "React", "#61DAFB"),
+    ("typescript", "TypeScript", "#3178C6"), ("tailwindcss", "Tailwind CSS", "#06B6D4"),
+    ("postgresql", "PostgreSQL", "#4169E1"), ("redis", "Redis", "#FF4438"), ("celery", "Celery", "#37814A"),
+    ("sqlalchemy", "SQLAlchemy", "#D71F00"), ("socketdotio", "Socket.IO", "#F5ECDB"), ("docker", "Docker", "#2496ED"),
+    ("nginx", "Nginx", "#009639"), ("linux", "Linux", "#FCC624"), ("githubactions", "GitHub Actions", "#2088FF"),
+    ("digitalocean", "DigitalOcean", "#0080FF"), ("amazonwebservices", "AWS", "#FF9900"),
+    ("cloudflare", "Cloudflare", "#F38020"), ("stripe", "Stripe", "#635BFF"),
 ]
 
 
 def ticker_html():
     import re as _re
     items = []
-    for slug, name in TICKER:
+    for slug, name, colour in TICKER:
         svg = (ROOT / "assets" / "logos" / f"{slug}.svg").read_text()
         d = _re.search(r'<path d="([^"]+)"', svg).group(1)
-        items.append(f'<li class="logo" title="{E(name)}"><svg viewBox="0 0 24 24" role="img" aria-label="{E(name)}"><path d="{d}"/></svg><span>{E(name)}</span></li>')
+        items.append(f'<li class="logo" title="{E(name)}" style="--brand:{colour}"><svg viewBox="0 0 24 24" role="img" aria-label="{E(name)}"><path d="{d}"/></svg><span>{E(name)}</span></li>')
     row = "".join(items)
     # Two copies so the strip loops seamlessly; the second is hidden from screen readers.
     return f'<ul class="ticker__set">{row}</ul><ul class="ticker__set" aria-hidden="true">{row}</ul>'
